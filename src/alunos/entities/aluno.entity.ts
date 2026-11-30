@@ -5,4 +5,5 @@ export class Aluno{
     matricula:string;
     dataNascimento?:string;
     criadoEm:Date;
+    senha:string;
 }

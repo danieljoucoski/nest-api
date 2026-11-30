@@ -15,4 +15,8 @@ export class CreateAlunoDto{
     @IsString()
     @IsOptional()
     dataNascimento?:string;
+
+    @IsString()
+    @IsNotEmpty({message:"Senha é obrigatoria"})
+    senha:string;
 }

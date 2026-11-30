@@ -1,6 +1,7 @@
 import { Body, Controller, Delete, Get, HttpCode, HttpStatus, Param, Post } from '@nestjs/common';
 import { AlunosService } from './alunos.service.js';
 import { CreateAlunoDto } from './dto/create-aluno.dto.js';
+import { LoginAlunoDto } from './dto/login-aluno.dto.js';
 
 @Controller('alunos')
 export class AlunosController {
@@ -19,6 +20,11 @@ export class AlunosController {
     @HttpCode(HttpStatus.OK)
     remove(@Param('id') id:string){
         return this.alunoService.remove(id);
+    }
+  @Post('login')
+    @HttpCode(HttpStatus.OK)
+    login(@Body()loginAlunoDto:LoginAlunoDto){
+        return this.alunoService.login(loginAlunoDto);
     }
 
 }
